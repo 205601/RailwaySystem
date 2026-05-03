@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: railway-api
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/railway_system?useSSL=false&serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_general_ci
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 8
+      idle-timeout: 300000
+      max-lifetime: 900000
+      connection-timeout: 3000
+      validation-timeout: 1000
+      keepalive-time: 30000
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+railway:
+  jwt:
+    secret: 8k3G2dM0vN5sX1qP9aB4cD7fH2jK6mQz
+    expire-seconds: 7200
