@@ -16,11 +16,26 @@
     </el-aside>
     <el-container>
       <el-header class="topbar">
-        <div class="title">{{ pageTitle }}</div>
-        <el-space>
-          <el-tag type="primary">{{ userStore.userInfo.nickname || userStore.userInfo.username || '未命名用户' }}</el-tag>
-          <el-button plain @click="logout">退出登录</el-button>
-        </el-space>
+        <div class="header-left">
+          <el-breadcrumb separator="/">
+            <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
+            <el-breadcrumb-item>{{ pageTitle }}</el-breadcrumb-item>
+          </el-breadcrumb>
+        </div>
+        <div class="header-right">
+          <el-dropdown @command="handleCommand" trigger="click">
+            <span class="user-dropdown">
+              <el-avatar :size="32" src="https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png" />
+              <span class="username">{{ userStore.userInfo.nickname || userStore.userInfo.username || '管理员' }}</span>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="profile">个人中心</el-dropdown-item>
+                <el-dropdown-item divided command="logout">退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
       </el-header>
       <el-main class="content"><router-view /></el-main>
     </el-container>
@@ -31,6 +46,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '../store/user'
+import { ElMessage } from 'element-plus'
 
 const route = useRoute()
 const router = useRouter()
@@ -48,9 +64,14 @@ const titleMap = {
 }
 const pageTitle = computed(() => titleMap[route.path] || '铁路信息管理系统')
 
-const logout = async () => {
-  userStore.logout()
-  await router.push('/login')
+const handleCommand = async (command) => {
+  if (command === 'logout') {
+    userStore.logout()
+    ElMessage.success('已安全退出')
+    await router.push('/login')
+  } else if (command === 'profile') {
+    ElMessage.info('个人中心开发中...')
+  }
 }
 </script>
 
@@ -103,6 +124,17 @@ const logout = async () => {
   font-size: 19px;
   font-weight: 700;
   color: #1b376d;
+}
+.user-dropdown {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0 10px;
+}
+.username {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #333;
 }
 .content {
   padding: 20px;

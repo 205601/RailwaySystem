@@ -21,8 +21,12 @@ public class Result<T> {
     }
 
     public static <T> Result<T> fail(String message) {
+        return fail(500, message);
+    }
+
+    public static <T> Result<T> fail(int code, String message) {
         Result<T> result = new Result<>();
-        result.setCode(500);
+        result.setCode(code);
         result.setMessage(message);
         return result;
     }
